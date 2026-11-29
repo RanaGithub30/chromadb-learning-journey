@@ -54,13 +54,31 @@ def run_vehicle_service():
 
 def run_filter_service():
     from app.services.filter_service import (
-        filter_vehicles_by_metadata
+        filter_vehicles_by_metadata,
+        filter_vehicles_by_logical_operations
     )
 
     # Execute filtering code here
     filter_res = filter_vehicles_by_metadata({"type": "personal"}, ["documents", "metadatas"])
     print("Filtered Vehicles:", filter_res)
 
+    # Execute logical filtering code here
+    logical_and_filter_res = filter_vehicles_by_logical_operations(
+        search_query=[{"type": "personal"}, {"type": "public_transportation"}],
+        logical_operator="and",
+        include=["documents", "metadatas"]
+    )
+
+    print("Logically Filtered Vehicles:", logical_and_filter_res)
+
+    # Execute OR logical filtering code here
+    logical_or_filter_res = filter_vehicles_by_logical_operations(
+        search_query=[{"type": "personal"}, {"type": "public_transportation"}],
+        logical_operator="or",
+        include=["documents", "metadatas"]
+    )
+
+    print("OR Logically Filtered Vehicles:", logical_or_filter_res)
 
 if __name__ == "__main__":
 
