@@ -1,50 +1,82 @@
-from app.services.vehicle_service import (
-    add_vehicle,
-    get_vehicles,
-    update_vehicle,
-    delete_vehicle,
-    search_vehicle,
-    view_metadatas,
-    update_all_vehicles
-)
+import argparse
 
-from app.data.vehicles import (
-    documents, 
-    ids, 
-    metadatas
-)
+def run_vehicle_service():
+    from app.services.vehicle_service import (
+        add_vehicle,
+        get_vehicles,
+        update_vehicle,
+        delete_vehicle,
+        search_vehicle,
+        view_metadatas,
+        update_all_vehicles
+    )
 
-# CREATE
-add_vehicle(
-    documents = documents,
-    ids = ids,
-    metadatas = metadatas
-)
+    from app.data.vehicles import (
+        documents, 
+        ids, 
+        metadatas
+    )
 
-# READ
-data = get_vehicles()
-print("All Vehicles:", data)
+    # CREATE
+    add_vehicle(
+        documents = documents,
+        ids = ids,
+        metadatas = metadatas
+    )
 
-# UPDATE
-update_vehicle(
-    vehicle_id="car",
-    document="car runs on highway"
-)
+    # READ
+    data = get_vehicles()
+    print("All Vehicles:", data)
 
-# SEARCH
-results = search_vehicle("vehicles that travel on water")
-print("Search Results:", results)
+    # UPDATE
+    update_vehicle(
+        vehicle_id="car",
+        document="car runs on highway"
+    )
 
-# DELETE
-delete_vehicle("boat")
+    # SEARCH
+    results = search_vehicle("vehicles that travel on water")
+    print("Search Results:", results)
 
-# UPDATE ALL
-update_all_vehicles(
-    documents = documents,
-    ids = ids,
-    metadatas = metadatas
-)   
+    # DELETE
+    delete_vehicle("boat")
 
-# VIEW METADATAS
-metadatas = view_metadatas()
-print("Metadatas:", metadatas)
+    # UPDATE ALL
+    update_all_vehicles(
+        documents = documents,
+        ids = ids,
+        metadatas = metadatas
+    )   
+
+    # VIEW METADATAS
+    metadatas = view_metadatas()
+    print("Metadatas:", metadatas)
+
+def run_filter_service():
+    from app.services.filter_service import (
+        filter_vehicles_by_metadata
+    )
+
+    # Execute filtering code here
+    filter_res = filter_vehicles_by_metadata({"type": "personal"}, ["documents", "metadatas"])
+    print("Filtered Vehicles:", filter_res)
+
+
+if __name__ == "__main__":
+
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--service",
+        choices=["vehicle", "filter"],
+        required=True,
+        help="Choose which service to execute"
+    )
+
+    args = parser.parse_args()
+
+    if args.service == "vehicle":
+        run_vehicle_service()
+
+    elif args.service == "filter":
+        run_filter_service()
